@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 2027</title>
+<meta name="claude:search" content="A landing page for Project 2027, a career clarity program framed as moving from 2026 confusion to 2027 clarity. Visitors read a sample Clarity report with mistakes, skill gaps and best-fit industries, see how a six-month career plan is built, and sign up for their own report and the cohort. White and cobalt page with an editorial serif, a paper report with yellow highlighter marks.">
+<meta name="description" content="Project 2027 starts with a Clarity report: a one-on-one interview, an honest look at your mistakes and skill gaps, and a plan for the year.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%231636d0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%2018v-7h7%22/%3E%3Cpath%20d%3D%22M30%2011h7v7%22/%3E%3Cpath%20d%3D%22M37%2030v7h-7%22/%3E%3Cpath%20d%3D%22M18%2037h-7v-7%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%225.5%22%20fill%3D%22%23ffe14d%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b0e14);
+  --ink:light-dark(#0c0f14,#eef0f5);
+  --soft:light-dark(#4b5263,#a6adbd);
+  --rule:light-dark(#e3e5ea,#232835);
+  --tint:light-dark(#f3f5fb,#121722);
+  --accent:light-dark(#1636d0,#8ea2ff);
+  --cobalt:#1636d0;
+  --on-cobalt-soft:#c9d2ff;
+  --mark:#ffe14d;
+  --paper:#ffffff;
+  --paper-ink:#0c0f14;
+  --paper-soft:#525a6b;
+  --paper-rule:#e6e8ee;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth;scrollbar-color:var(--soft) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;caret-color:var(--cobalt);-webkit-font-smoothing:antialiased}
+::selection{background:var(--mark);color:#0c0f14}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h1,h2{font-family:var(--serif);letter-spacing:-.015em;line-height:1.02}
+h1{font-size:clamp(44px,6.4vw,88px)}
+h2{font-size:clamp(36px,4.6vw,64px);margin-bottom:20px}
+h3{font:600 19px/1.3 var(--sans)}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit;text-underline-offset:.2em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,20px)}
+.band{padding-block:clamp(72px,10vw,136px)}
+.lead{font-size:clamp(18px,1.5vw,21px);color:var(--soft);line-height:1.55}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{top:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.btn svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
+.ul:hover{background-size:100% 1.5px}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none;transition:transform .4s var(--ease)}
+.brand:hover svg{transform:rotate(90deg)}
+.brand span{font-size:19px;letter-spacing:-.01em}
+.brand em{font:italic 400 23px/1 var(--serif);color:var(--accent);margin-left:1px}
+nav .links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+nav .links a{color:var(--soft);padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+.hero{min-height:calc(100svh - 68px);display:flex;align-items:center;padding-block:clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center;width:100%}
+.hero h1 em{color:var(--accent)}
+.hero .lead{margin-top:26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.proof{display:flex;flex-wrap:wrap;gap:8px 28px;margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--rule);list-style:none;font-size:15px;color:var(--soft)}
+.proof li{display:flex;align-items:center;gap:8px}
+.proof svg{width:18px;height:18px;color:var(--accent);flex:none}
+@media(max-width:940px){.hero{min-height:0}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.actions .btn{width:100%}}
+
+.stack{position:relative;padding:0 0 22px 22px}
+.stack::before,.stack::after{content:"";position:absolute;background:var(--paper);border-radius:6px;box-shadow:0 1px 0 var(--paper-rule),0 10px 30px -18px rgba(12,15,20,.35)}
+.stack::before{inset:22px 22px 0 0;opacity:.7}
+.stack::after{inset:11px 11px 11px 11px;opacity:.88}
+.paper{position:relative;z-index:1;background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:clamp(22px,3vw,36px);box-shadow:0 1px 0 var(--paper-rule),0 30px 60px -30px rgba(12,15,20,.45),0 12px 24px -16px rgba(12,15,20,.2)}
+.paper .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--paper-rule);margin-bottom:20px}
+.paper .head b{font:400 30px/1 var(--serif);display:block;margin-bottom:4px}
+.paper .head span{font-size:14px;color:var(--paper-soft)}
+.stamp{font-size:12px;font-weight:700;color:var(--cobalt)!important;border:1.5px solid var(--cobalt);border-radius:4px;padding:3px 8px;white-space:nowrap}
+.paper .q{font:400 clamp(22px,2.2vw,27px)/1.3 var(--serif);margin-bottom:22px;color:var(--paper-ink)}
+mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,transparent 88%) 0 0/100% 100% no-repeat;color:inherit;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.paper h4{margin:0 0 10px;font:600 13px/1.3 var(--sans);color:var(--paper-soft)}
+.gap{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:4px 14px;align-items:center;margin:11px 0;font-size:15px;color:var(--paper-ink)}
+.track{position:relative;height:10px;background:#eef0f5;border-radius:5px}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--cobalt);border-radius:5px}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--paper-ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--paper-soft);margin-top:14px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:14px;height:8px;border-radius:3px;background:var(--cobalt)}
+.legend u{width:2px;height:12px;background:var(--paper-ink)}
+
+@media(prefers-reduced-motion:no-preference){
+  .hero-in>*{animation:rise .9s var(--ease) both}
+  .hero-in>*:nth-child(2){animation-delay:.08s}
+  .hero-in>*:nth-child(3){animation-delay:.16s}
+  .hero-in>*:nth-child(4){animation-delay:.24s}
+  .stack{animation:rise 1.1s .15s var(--ease) both}
+  .stack mark{animation:draw .9s 1s var(--ease) both}
+  .stack .track i{animation:grow 1s 1.1s var(--ease) both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes draw{from{background-size:0 100%}}
+@keyframes grow{from{width:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.report{background:var(--cobalt);color:#fff}
+.report .lead{color:var(--on-cobalt-soft)}
+.report .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:48px}
+.report .top h2{margin:0}
+.report .top .lead{margin:0}
+.doc{background:var(--paper);color:var(--paper-ink);border-radius:6px;box-shadow:0 40px 80px -40px rgba(4,10,50,.7);display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+.toc{padding:36px 24px;border-right:1px solid var(--paper-rule);background:#fafbfd;border-radius:6px 0 0 6px}
+.toc b{font:400 26px/1.1 var(--serif);display:block;margin-bottom:6px}
+.toc .who{font-size:14px;color:var(--paper-soft);margin-bottom:28px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px;position:sticky;top:96px}
+.toc a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font-size:15px;color:var(--paper-soft);transition:background .2s,color .2s}
+.toc a:hover{background:#eef1fb;color:var(--paper-ink)}
+.toc a span{display:inline-block;width:1.5em;color:var(--cobalt);font-weight:600}
+.body{padding:clamp(24px,4vw,48px)}
+.part{padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--paper-rule)}
+.part:last-child{border:0;margin:0;padding:0}
+.part h3{font:400 30px/1.1 var(--serif);margin-bottom:16px;color:var(--paper-ink)}
+.part p{color:#2b3140;margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.miss{list-style:none;padding:0;margin:0;counter-reset:m;display:grid;gap:18px}
+.miss li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 12px;counter-increment:m}
+.miss li::before{content:counter(m);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:#0c0f14;color:#fff;display:grid;place-items:center;font:600 14px var(--sans)}
+.miss b{font-weight:600}
+.miss span{color:#4b5263;font-size:15px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--paper-rule)}
+.fit:first-child{border-top:0;padding-top:0}
+.fit b{font-weight:600;font-size:17px}
+.fit small{font-weight:600;font-size:13px;padding:3px 10px;border-radius:999px;background:#eef0f5;color:#2b3140;align-self:start;white-space:nowrap}
+.fit.best small{background:var(--mark);color:#0c0f14}
+.fit p{grid-column:1/-1;margin:0;font-size:15px;color:#4b5263}
+@media(max-width:900px){.report .top{grid-template-columns:minmax(0,1fr)}.doc{grid-template-columns:minmax(0,1fr)}.toc{border-right:0;border-bottom:1px solid var(--paper-rule);border-radius:6px 6px 0 0}.toc ol{position:static;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.cols{grid-template-columns:minmax(0,1fr)}}
+
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.flow{list-style:none;padding:0;margin:0;position:relative}
+.flow::before{content:"";position:absolute;left:19px;top:20px;bottom:40px;width:1.5px;background:var(--rule)}
+.flow li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 20px;padding-bottom:30px}
+.flow li:last-child{padding-bottom:0}
+.dot{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);display:grid;place-items:center;position:relative}
+.dot svg{width:18px;height:18px}
+.flow h3{margin:8px 0 4px}
+.flow p{color:var(--soft);margin:0;font-size:16px}
+.months{margin-top:80px;padding-top:48px;border-top:1px solid var(--rule)}
+.months h3{font:400 clamp(28px,3vw,38px)/1.1 var(--serif);margin-bottom:8px}
+.months > p{color:var(--soft)}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:28px}
+.m{padding:18px 16px 20px;border-radius:10px;background:var(--tint);transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.m::before{content:"";display:block;height:4px;border-radius:2px;background:var(--accent);opacity:.3;margin-bottom:16px;transition:opacity .3s}
+.m:last-child::before{background:var(--mark);opacity:1}
+.m:hover{background:var(--cobalt);color:#fff;transform:translateY(-2px)}
+.m:hover::before{opacity:1;background:#fff}
+.m:hover p,.m:hover small{color:var(--on-cobalt-soft)}
+.m small{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+.m b{display:block;font:600 18px/1.25 var(--sans);margin:4px 0 8px}
+.m p{font-size:14.5px;line-height:1.5;color:var(--soft);margin:0}
+@media(max-width:1000px){.rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rail{grid-template-columns:minmax(0,1fr)}}
+
+.tinted{background:var(--tint)}
+.promises{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1.5px solid var(--ink);margin-top:44px}
+.promise{display:grid;gap:8px;align-content:start;padding:30px 32px 34px 0;border-bottom:1px solid var(--rule)}
+.promise:nth-child(odd){border-right:1px solid var(--rule)}
+.promise:nth-child(even){padding-left:32px;padding-right:0}
+.promise b{font:400 clamp(26px,2.4vw,32px)/1.12 var(--serif)}
+.promise p{color:var(--soft);margin:0;font-size:16px}
+.promise .only{font-size:13px;font-weight:600;color:var(--accent)}
+@media(max-width:760px){.promises{grid-template-columns:minmax(0,1fr)}.promise,.promise:nth-child(even){padding:26px 0;border-right:0}}
+
+.shift{border-top:1px solid var(--rule)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.vs h3{font:400 clamp(56px,7vw,96px)/1 var(--serif);margin-bottom:24px}
+.vs ul{list-style:none;padding:0;margin:0;border-top:1.5px solid currentColor}
+.vs li{padding:18px 0;border-bottom:1px solid var(--rule);font-size:clamp(18px,1.6vw,21px)}
+.was{color:var(--soft)}
+.was li{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--soft) 70%,transparent);text-decoration-thickness:1.5px}
+.now h3{color:var(--accent)}
+.now li{font-weight:500}
+.now li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mark);margin-right:14px;vertical-align:middle;box-shadow:0 0 0 1.5px var(--ink)}
+@media(max-width:760px){.vs{grid-template-columns:minmax(0,1fr)}}
+.cohort{background:var(--mark);color:#0c0f14}
+.cohort .lead{color:#3d3a20}
+.cohort .split{align-items:center}
+.facts{margin:0;border-top:1.5px solid #0c0f14}
+.facts div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 20px;padding:18px 0;border-bottom:1px solid rgba(12,15,20,.2)}
+.facts dt{font-weight:600}
+.facts dd{margin:0;color:#2e2c18}
+.cohort .btn{border-color:#0c0f14;color:#0c0f14;background:transparent;margin-top:12px}
+.cohort .btn:hover{background:#0c0f14;color:var(--mark)}
+.cohort :focus-visible{outline-color:#0c0f14}
+@media(max-width:520px){.facts div{grid-template-columns:minmax(0,1fr)}}
+
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;margin-top:36px}
+details{border-top:1px solid var(--rule)}
+details:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font-weight:600;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary svg{width:20px;height:20px;flex:none;transition:transform .3s var(--ease)}
+summary:hover{color:var(--accent)}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--soft);margin:-6px 0 22px;font-size:16px}
+@media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}details:nth-last-child(2){border-bottom:0}}
+
+.formcard{background:var(--bg);border:1px solid var(--rule);border-radius:var(--r);padding:clamp(22px,3vw,36px);box-shadow:0 24px 60px -40px rgba(12,15,20,.4)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
+input,select,textarea{width:100%;font:16px var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover,textarea:hover{border-color:var(--soft)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+input[aria-invalid=true]{border-color:#c4321f}
+textarea{min-height:120px;resize:vertical}
+.fielderr{display:block;color:light-dark(#c4321f,#ff8a78);font-size:14px;margin-top:6px}
+.opt{display:flex;gap:14px;align-items:flex-start;background:var(--tint);border-radius:12px;padding:18px}
+.opt input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--cobalt)}
+.opt label{margin:0;cursor:pointer}
+.opt span{display:block;font-weight:400;font-size:14.5px;color:var(--soft);margin-top:3px}
+form .btn{width:100%}
+form .btn:disabled{opacity:.6;cursor:progress;transform:none}
+#done{display:none}
+#done.show{display:block}
+#done b{font:400 36px/1.1 var(--serif);display:block;margin-bottom:10px}
+.aside ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.aside li{display:flex;gap:12px;align-items:flex-start}
+.aside li svg{width:22px;height:22px;flex:none;color:var(--accent);margin-top:2px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--rule);padding-block:36px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--soft)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Project 2027 home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1636d0"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 18v-7h7"/><path d="M30 11h7v7"/><path d="M37 30v7h-7"/><path d="M18 37h-7v-7"/></g><circle cx="24" cy="24" r="5.5" fill="#ffe14d"/></svg>
+      <span>Project <em>2027</em></span>
+    </a>
+    <div class="links">
+      <a class="ul" href="#why">Why 2027</a>
+      <a class="ul" href="#report">The report</a>
+      <a class="ul" href="#plan">Career plan</a>
+      <a class="ul" href="#help">How we help</a>
+      <a class="ul" href="#cohort">The cohort</a>
+      <a class="ul" href="#questions">Questions</a>
+    </div>
+    <a class="btn" href="#signup">Sign up</a>
+  </div>
+</nav>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-in">
+      <h1>2026 was confusion. <em>2027 is clarity.</em></h1>
+      <p class="lead">Give a few months to understanding yourself, then to upskilling where it counts. It starts with a Clarity report: a one-on-one interview, an honest look at your mistakes and skill gaps, and the industry that fits you.</p>
+      <div class="actions">
+        <a class="btn" href="#signup">Get my Clarity report <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn ghost" href="#report">Read a sample report</a>
+      </div>
+      <ul class="proof">
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A real interview, not a quiz</li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A written report you keep</li>
+        <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>A plan for the year</li>
+      </ul>
+    </div>
+
+    <div class="stack" role="img" aria-label="First page of a sample Clarity report showing a summary and skill gap bars">
+      <div class="paper">
+        <div class="head"><div><b>Clarity report</b><span>Arjun M. · 5 years in manual QA</span></div><span class="stamp">Sample</span></div>
+        <p class="q">Strong at finding problems, but stayed in manual testing too long. <mark>Best next step: forward deployed engineering.</mark></p>
+        <h4>Skill gaps</h4>
+        <div id="heroGaps"></div>
+        <div class="legend"><span><i></i>Today</span><span><u></u>Needed for the role</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band shift" id="why">
+  <div class="wrap">
+    <h2>Last year left everyone guessing</h2>
+    <div class="vs">
+      <div class="was">
+        <h3>2026</h3>
+        <ul>
+          <li>What am I supposed to do about AI?</li>
+          <li>Is my job going away?</li>
+          <li>Am I doing something wrong?</li>
+          <li>What should I even learn next?</li>
+        </ul>
+      </div>
+      <div class="now">
+        <h3>2027</h3>
+        <ul>
+          <li>Where you stand, written down</li>
+          <li>The gaps that matter, and the ones that don't</li>
+          <li>The industry and the role that fit you</li>
+          <li>A plan, and a few focused months to act on it</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band report" id="report">
+  <div class="wrap">
+    <div class="top">
+      <h2>Your Clarity report, written from your own story</h2>
+      <p class="lead">Here's a full sample for Arjun, a made-up person. Yours has the same five parts, built from your interview.</p>
+    </div>
+
+    <article class="doc" aria-label="Sample Clarity report">
+      <aside class="toc">
+        <b>Clarity report</b>
+        <div class="who">Arjun M. · Sample</div>
+        <ol>
+          <li><a href="#p1"><span>1</span>Where you are</a></li>
+          <li><a href="#p2"><span>2</span>What held you back</a></li>
+          <li><a href="#p3"><span>3</span>Skill gaps</a></li>
+          <li><a href="#p4"><span>4</span>Industries that fit</a></li>
+          <li><a href="#p5"><span>5</span>What to do next</a></li>
+        </ol>
+      </aside>
+      <div class="body">
+        <section class="part" id="p1">
+          <h3>Where you are today</h3>
+          <p>Arjun has spent five years in manual QA at a mid-sized services company. He's careful, good with clients, and often the person others call when a release breaks. <mark>His title and pay have barely moved in three years,</mark> and he hasn't written production code. He wants work closer to the product and the customer.</p>
+        </section>
+
+        <div class="cols part">
+          <section id="p2">
+            <h3>What held you back</h3>
+            <ol class="miss">
+              <li><b>Stayed comfortable too long.</b><span>Year three was the time to move toward engineering. It passed without a plan.</span></li>
+              <li><b>Learned in pieces.</b><span>Three online courses started, none finished, nothing to show.</span></li>
+              <li><b>Kept good work invisible.</b><span>Real client problems solved, none of it on his resume.</span></li>
+            </ol>
+          </section>
+          <section id="p3">
+            <h3>Skill gaps</h3>
+            <div id="fullGaps"></div>
+            <div class="legend"><span><i></i>Today</span><span><u></u>Needed for the role</span></div>
+          </section>
+        </div>
+
+        <div class="cols part">
+          <section id="p4">
+            <h3>Industries that fit</h3>
+            <div>
+              <div class="fit best"><b>Forward deployed engineering</b><small>Best fit</small><p>Uses his client skills and his eye for problems. Needs Python and hands-on AI work.</p></div>
+              <div class="fit"><b>AI work at a system integrator</b><small>Good fit</small><p>Big client projects, close to his current world. A softer move.</p></div>
+              <div class="fit"><b>QA automation</b><small>Possible</small><p>The easiest switch, but it doesn't fix the stalled growth.</p></div>
+            </div>
+          </section>
+          <section id="p5">
+            <h3>What to do next</h3>
+            <ol class="miss">
+              <li><b>Commit to one direction.</b><span>Forward deployed engineering, six months, no side paths.</span></li>
+              <li><b>Build, don't just watch.</b><span>Every month ends with something working he can show.</span></li>
+              <li><b>Make the work visible.</b><span>Rewrite the resume around client problems solved.</span></li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>How your career plan gets made</h2>
+        <p class="lead">It doesn't start with a course list. It starts with you, and each step builds on the one before.</p>
+      </div>
+      <ol class="flow">
+        <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><h3>You sign up</h3><p>Tell us where you are, what you've done and what you want from 2027.</p></div></li>
+        <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v7a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><h3>We interview you</h3><p>A real conversation about your work, your choices and what got in the way.</p></div></li>
+        <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3h6l4 4v10H6zM12 3v4h4M8.5 11h5M8.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><h3>You get your report</h3><p>Mistakes, skill gaps and best-fit industries, written down so you can act on them.</p></div></li>
+        <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 15l4-4 3 3 7-7M13 7h4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>We plan the year</h3><p>The report becomes a month-by-month plan aimed at one kind of role.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="months">
+      <h3>Arjun's six months, from his report</h3>
+      <p>A sample plan. Yours follows your own gaps.</p>
+      <div class="rail" id="rail"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tinted" id="help">
+  <div class="wrap">
+    <h2>What we actually do for you</h2>
+    <p class="lead">You won't be handed a PDF and left on your own.</p>
+    <div class="promises">
+      <div class="promise"><b>We listen before we advise.</b><p>Every person is interviewed before anything is recommended.</p></div>
+      <div class="promise"><b>We tell you the truth.</b><p>The report names the mistakes and the gaps, kindly but clearly. That's the only way to fix them.</p></div>
+      <div class="promise"><b>We point you somewhere.</b><p>You leave knowing which industry fits you and which role to aim for, with reasons.</p></div>
+      <div class="promise"><b>We plan around you.</b><p>The plan is built on your gaps and your time, not a generic syllabus.</p></div>
+      <div class="promise"><b>We teach what's needed now.</b><p>Forward deployed engineering and AI fluency, in person with an online part.</p><span class="only">For the 2027 cohort</span></div>
+      <div class="promise"><b>We stay until you're hired.</b><p>Interview prep and introductions to hiring companies, for as long as it takes.</p><span class="only">For the 2027 cohort</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cohort" id="cohort">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Seats are limited. Get in first.</h2>
+        <p class="lead">We're running several programs, each in its own batch. They're in person, with people flying in from around the world, so every seat counts. The first cohort has fifty seats, and every one of them ends in a job.</p>
+        <p class="lead">Your report is yours either way. If you want to go further, tell us in your interview.</p>
+        <p class="lead">If you're selected, you get the full course and our team behind you until you're placed.</p>
+        <a class="btn" href="#signup">Sign up for your report</a>
+      </div>
+      <dl class="facts">
+        <div><dt>What you learn</dt><dd>Forward deployed engineering (FDE) and AI fluency</dd></div>
+        <div><dt>Programs</dt><dd>Several, each run in its own batch</dd></div>
+        <div><dt>How it runs</dt><dd>In person with an online component, with people flying in from around the world</dd></div>
+        <div><dt>Your commitment</dt><dd>Six months</dd></div>
+        <div><dt>Our commitment</dt><dd>We work with you until you're hired</dd></div>
+        <div><dt>Where people go</dt><dd>FAANG and MAANG companies, system integrators, local companies and more</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <h2>Before you decide</h2>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="signup">
+  <div class="wrap">
+    <div class="split">
+      <div class="aside">
+        <h2>Get your Clarity report</h2>
+        <p class="lead">Tell us a little about yourself. We'll reach out to set up your interview.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One-on-one interview</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your written Clarity report and plan</span></li>
+        </ul>
+      </div>
+      <div class="formcard">
+        <form id="f" novalidate>
+          <div><label for="name">Full name</label><input id="name" name="fullname" autocomplete="name" required><span class="fielderr" id="nameErr"></span></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="fielderr" id="emailErr"></span></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2"></div>
+          <div><label for="role">Current role</label><input id="role" name="role"></div>
+          <div><label for="years">Years of experience</label>
+            <select id="years" name="years"><option value="">Choose one</option><option>Less than 1</option><option>1 to 3</option><option>3 to 6</option><option>6 to 10</option><option>More than 10</option></select></div>
+          <div class="full"><label for="want">What do you want 2027 to change for you?</label><textarea id="want" name="want"></textarea></div>
+          <div class="full"><button class="btn" type="submit">Sign up for my report</button><span class="fielderr" id="sendErr" role="alert"></span></div>
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        </form>
+        <div id="done" role="status" aria-live="polite">
+          <b>Thanks, <span id="who"></span>.</b>
+          <p style="color:var(--soft)">One last step. Complete your payment to confirm your Clarity report, and we'll reach out to set up your interview.</p>
+          <a class="btn" id="pay" href="https://buy.stripe.com/aFa4gA1HWaMT7wN2nNgA802" target="_blank" rel="noopener">Continue to payment <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="small" style="color:var(--soft);font-size:14px;margin:14px 0 0">Secure checkout by Stripe opens in a new tab.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="brand" style="font-weight:600;color:var(--ink)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1636d0"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 18v-7h7"/><path d="M30 11h7v7"/><path d="M37 30v7h-7"/><path d="M18 37h-7v-7"/></g><circle cx="24" cy="24" r="5.5" fill="#ffe14d"/></svg><span>Project <em>2027</em></span></span><span>A Project Clarity initiative</span><a class="ul" href="#signup">Sign up for your report</a></div>
+</footer>
+
+<script>window.SIGNUP_API='PASTE_APPS_SCRIPT_URL_HERE'</script>
+<script>
+{
+  const gaps=[["Python",20,75],["Working with AI tools",25,80],["APIs and integration",30,70],["Talking to clients",70,75],["Debugging",60,70]];
+  const row=([n,a,b])=>`<div class="gap"><span>${n}</span><div class="track"><i style="width:${a}%"></i><u style="left:${b}%"></u></div></div>`;
+  document.getElementById('heroGaps').innerHTML=gaps.slice(0,4).map(row).join('');
+  document.getElementById('fullGaps').innerHTML=gaps.map(row).join('');
+
+  const months=[["Month 1","Foundations","Python basics, daily practice, a first script that fixes a testing chore."],["Month 2","AI fluency","Using AI tools well: prompting, checking output, knowing the limits."],["Month 3","Building","APIs and integrations. An AI tool wired into a real workflow."],["Month 4","Deployment","How FDEs work with customers: scoping, demos, shipping."],["Month 5","Proof","A finished project, written up. Resume rebuilt around it."],["Month 6","Placement","Mock interviews, introductions to companies, applications."]];
+  document.getElementById('rail').innerHTML=months.map(([m,t,d])=>`<div class="m"><small>${m}</small><b>${t}</b><p>${d}</p></div>`).join('');
+
+  const plus='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const qa=[["Who is this for?","Anyone who feels stuck, whose skills have fallen behind, or who isn't sure which industry they belong in, and wants a clear plan for 2027."],["Do I have to join the cohort?","No. You can sign up just for the Clarity report. The cohort is a separate choice, only if you want it."],["How is the cohort chosen?","Everyone is interviewed. We pick the fifty people we believe we can help most and place in a job."],["Is there more than one program?","Yes. We run several programs, each with its own batch. Seats in each are limited, so sign up early."],["What if I'm not selected?","You keep your report and your plan. They're yours to act on, at your own pace."],["How much time does the cohort take?","Six months, mostly in person with part of it online. Treat it as your main focus for that time."],["What if I'm not hired by month six?","We keep working with you until you are. That's the promise to every person in the cohort."]];
+  document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}${plus}</summary><p>${a}</p></details>`).join('');
+
+  const f=document.getElementById('f'),nm=document.getElementById('name'),em=document.getElementById('email');
+  const err=(el,id,msg)=>{document.getElementById(id).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false')};
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=nm.value.trim(),m=em.value.trim(),ok=/^\S+@\S+\.\S+$/.test(m);
+    err(nm,'nameErr',n?'':'Add your name so we know who to call.');
+    err(em,'emailErr',ok?'':'Add an email we can reach you at.');
+    if(!n||!ok){(n?em:nm).focus();return}
+    const go=()=>{
+    document.getElementById('who').textContent=n.split(' ')[0];
+    document.getElementById('pay').href='https://buy.stripe.com/aFa4gA1HWaMT7wN2nNgA802?prefilled_email='+encodeURIComponent(m);
+    f.reset();f.style.display='none';
+    document.getElementById('done').classList.add('show');
+    };
+    const api=window.SIGNUP_API;
+    if(!api){go();return}
+    const btn=f.querySelector('button[type=submit]'),se=document.getElementById('sendErr');
+    btn.disabled=true;btn.textContent='Saving your sign-up…';se.textContent='';
+    const v=id=>document.getElementById(id).value.trim();
+    fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({full_name:n,email:m,phone:v('phone'),city:v('city'),current_role:v('role'),years:v('years'),goals:v('want'),cohort_interest:document.getElementById('cohortpick')?.checked===true,website:v('website')})})
+      .then(r=>{if(!r.ok)throw 0;go()})
+      .catch(()=>{se.textContent="We couldn't save your sign-up. Check your connection and try again.";})
+      .finally(()=>{btn.disabled=false;btn.textContent='Sign up for my report'});
+  });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
