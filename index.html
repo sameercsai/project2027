@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project 2027</title>
-<meta name="claude:search" content="A landing page for Project 2027, a career clarity program framed as moving from 2026 confusion to 2027 clarity. Visitors read a sample Clarity report with mistakes, skill gaps and best-fit industries, see how a six-month career plan is built, and sign up for their own report and the cohort. White and cobalt page with an editorial serif, a paper report with yellow highlighter marks.">
+<meta name="claude:search" content="A landing page for Project 2027, a career clarity program framed as moving from 2026 confusion to 2027 clarity. Visitors read a sample Clarity report with mistakes, skill gaps and best-fit industries, see how a six-month career plan is built, compare other paths such as working abroad or one-on-one mentorship, read what is expected of candidates, and sign up. White and cobalt page with an editorial serif, a paper report with yellow highlighter marks.">
 <meta name="description" content="Project 2027 starts with a Clarity report: a one-on-one interview, an honest look at your mistakes and skill gaps, and a plan for the year.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%231636d0%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%2018v-7h7%22/%3E%3Cpath%20d%3D%22M30%2011h7v7%22/%3E%3Cpath%20d%3D%22M37%2030v7h-7%22/%3E%3Cpath%20d%3D%22M18%2037h-7v-7%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%225.5%22%20fill%3D%22%23ffe14d%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,7 +72,7 @@ nav .links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500
 nav .links a{color:var(--soft);padding:10px 0}
 nav .links a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 20px;font-size:15px}
-@media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
+@media(max-width:980px){nav .links{display:none}nav .btn{margin-left:auto}}
 
 .hero{min-height:calc(100svh - 68px);display:flex;align-items:center;padding-block:clamp(40px,6vw,72px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center;width:100%}
@@ -186,7 +186,21 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
 .promise b{font:400 clamp(26px,2.4vw,32px)/1.12 var(--serif)}
 .promise p{color:var(--soft);margin:0;font-size:16px}
 .promise .only{font-size:13px;font-weight:600;color:var(--accent)}
-@media(max-width:760px){.promises{grid-template-columns:minmax(0,1fr)}.promise,.promise:nth-child(even){padding:26px 0;border-right:0}}
+@media(max-width:760px){.promises{grid-template-columns:minmax(0,1fr)}.promise,.promise:nth-child(n){padding:26px 0;border-right:0}}
+
+.routes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(32px,6vw,96px);margin-top:48px}
+.route{border-top:1.5px solid var(--ink);padding-top:28px}
+.route>h3,.extra h3{font:400 clamp(28px,3vw,38px)/1.1 var(--serif);margin-bottom:12px}
+.route>p{color:var(--soft);margin-bottom:28px}
+.route h4,.extra h4{margin:7px 0 4px;font:600 18px/1.3 var(--sans)}
+.route .dot{font-weight:600;font-size:16px}
+.note{margin:44px 0 0;color:var(--soft);font-size:16px;max-width:72ch}
+.extra{margin-top:64px}
+.extra>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:24px}
+.extra section{border-top:1.5px solid var(--ink);padding-top:14px}
+.extra ul{margin:10px 0 0;padding-left:1.1em;color:var(--soft);font-size:16px}
+.extra li{margin-bottom:8px}
+@media(max-width:860px){.routes,.extra>div{grid-template-columns:minmax(0,1fr)}}
 
 .shift{border-top:1px solid var(--rule)}
 .vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
@@ -236,6 +250,11 @@ textarea{min-height:120px;resize:vertical}
 .opt input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--cobalt)}
 .opt label{margin:0;cursor:pointer}
 .opt span{display:block;font-weight:400;font-size:14.5px;color:var(--soft);margin-top:3px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-weight:600;font-size:15px}
+fieldset>p{margin:3px 0 10px;font-size:14.5px;color:var(--soft)}
+fieldset .opt{padding:14px 16px;margin-top:8px}
+.opt:has(:checked){box-shadow:inset 0 0 0 1.5px var(--accent)}
 form .btn{width:100%}
 form .btn:disabled{opacity:.6;cursor:progress;transform:none}
 #done{display:none}
@@ -264,6 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <a class="ul" href="#report">The report</a>
       <a class="ul" href="#plan">Career plan</a>
       <a class="ul" href="#help">How we help</a>
+      <a class="ul" href="#paths">Your options</a>
       <a class="ul" href="#cohort">The cohort</a>
       <a class="ul" href="#questions">Questions</a>
     </div>
@@ -428,6 +448,61 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   </div>
 </section>
 
+<section class="band" id="paths">
+  <div class="wrap">
+    <h2>Don't want to be a forward deployed engineer?</h2>
+    <p class="lead">That's fine. It's one path, not the only one. Everyone starts with the same interview and Clarity report. After that, you can take one of these instead.</p>
+    <div class="routes">
+      <article class="route">
+        <h3>Build your career in another country</h3>
+        <p>For people who like their field but want to do it somewhere else in the world.</p>
+        <ol class="flow">
+          <li><span class="dot">1</span><div><h4>Choose where to look</h4><p>We use your report to narrow the map to two or three countries that need your kind of work.</p></div></li>
+          <li><span class="dot">2</span><div><h4>Check what it takes</h4><p>Visa routes, licences, language and living costs. You find out what's realistic before you spend money.</p></div></li>
+          <li><span class="dot">3</span><div><h4>Prepare for that market</h4><p>Your resume and LinkedIn profile, rewritten for how employers there hire.</p></div></li>
+          <li><span class="dot">4</span><div><h4>Apply to the right employers</h4><p>A short list of companies that hire from abroad, and interview practice for that market.</p></div></li>
+          <li><span class="dot">5</span><div><h4>Plan the move</h4><p>Offer, notice period, paperwork and budget, set out in order.</p></div></li>
+        </ol>
+      </article>
+      <article class="route">
+        <h3>One-on-one mentorship</h3>
+        <p>For people who don't need a program. You want someone to talk it through with and help you run a better job search.</p>
+        <ol class="flow">
+          <li><span class="dot">1</span><div><h4>Find where you're stuck</h4><p>No replies, no interviews or no offers. Each one has a different fix.</p></div></li>
+          <li><span class="dot">2</span><div><h4>Agree on one goal</h4><p>One type of role, a target date and how many sessions you need to get there.</p></div></li>
+          <li><span class="dot">3</span><div><h4>Fix the basics</h4><p>Your resume, your LinkedIn profile and how you explain your own story.</p></div></li>
+          <li><span class="dot">4</span><div><h4>Run the search each week</h4><p>Who to contact, where to apply, when to follow up, and mock interviews when you need them.</p></div></li>
+          <li><span class="dot">5</span><div><h4>Review and adjust</h4><p>We look at what got replies and what didn't, then change the plan.</p></div></li>
+        </ol>
+      </article>
+    </div>
+    <p class="note">Our promise to work with you until you're hired is for the cohort. On these two paths we guide and prepare you, and you run the search. We can help you research visa routes, but we don't give legal immigration advice and can't promise a visa.</p>
+  </div>
+</section>
+
+<section class="band tinted" id="expect">
+  <div class="wrap">
+    <h2>What we expect from you</h2>
+    <p class="lead">This only works if you do your part. Whichever path you choose, we ask for the same six things.</p>
+    <div class="promises">
+      <div class="promise"><b>Be honest with us.</b><p>Tell us about the gaps, the rejections and the jobs that went badly. We can't help with what we don't know.</p></div>
+      <div class="promise"><b>Show up.</b><p>Come to every session on time. If you can't make it, tell us a day ahead.</p></div>
+      <div class="promise"><b>Do the work in between.</b><p>Most of the progress happens between sessions, not in them.</p></div>
+      <div class="promise"><b>Keep track.</b><p>Write down where you applied, who replied and what they said, and share it with us.</p></div>
+      <div class="promise"><b>Take hard feedback.</b><p>You don't have to agree with all of it. You do have to hear it and try it.</p></div>
+      <div class="promise"><b>Own the decision.</b><p>We advise and prepare you. The choice, the applications and the interviews are yours.</p></div>
+    </div>
+    <div class="extra">
+      <h3>And on your path</h3>
+      <div>
+        <section><h4>Forward deployed engineering</h4><ul><li>Six months as your main focus</li><li>Being there in person, plus the online part</li><li>Building real projects you can show</li></ul></section>
+        <section><h4>Another country</h4><ul><li>A valid passport, degrees and work records in order</li><li>Your own budget for visas, tests and the move</li><li>Being open to a new language or a different job title</li></ul></section>
+        <section><h4>One-on-one mentorship</h4><ul><li>Fixed hours every week for your job search</li><li>Applications and outreach going out each week</li><li>Coming to each session with results and questions</li></ul></section>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band cohort" id="cohort">
   <div class="wrap">
     <div class="split">
@@ -477,6 +552,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
           <div><label for="role">Current role</label><input id="role" name="role"></div>
           <div><label for="years">Years of experience</label>
             <select id="years" name="years"><option value="">Choose one</option><option>Less than 1</option><option>1 to 3</option><option>3 to 6</option><option>6 to 10</option><option>More than 10</option></select></div>
+          <fieldset class="full" id="interests"><legend>What are you interested in?</legend>
+            <p>Pick as many as you like. Not sure yet? Leave this blank.</p>
+            <div class="opt"><input type="checkbox" id="cohortpick" value="FDE cohort"><label for="cohortpick">Forward deployed engineering<span>The six-month cohort</span></label></div>
+            <div class="opt"><input type="checkbox" id="abroadpick" value="Career in another country"><label for="abroadpick">A career in another country<span>Finding the right place and planning the move</span></label></div>
+            <div class="opt"><input type="checkbox" id="mentorpick" value="One-on-one mentorship"><label for="mentorpick">One-on-one mentorship<span>Help with running your job search</span></label></div>
+          </fieldset>
           <div class="full"><label for="want">What do you want 2027 to change for you?</label><textarea id="want" name="want"></textarea></div>
           <div class="full"><button class="btn" type="submit">Sign up for my report</button><span class="fielderr" id="sendErr" role="alert"></span></div>
           <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -531,7 +612,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     const btn=f.querySelector('button[type=submit]'),se=document.getElementById('sendErr');
     btn.disabled=true;btn.textContent='Saving your sign-up…';se.textContent='';
     const v=id=>document.getElementById(id).value.trim();
-    fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({full_name:n,email:m,phone:v('phone'),city:v('city'),current_role:v('role'),years:v('years'),goals:v('want'),cohort_interest:document.getElementById('cohortpick')?.checked===true,website:v('website')})})
+    // The sheet has no column for interests, so they are saved at the start of the goals text.
+    const picks=[...document.querySelectorAll('#interests input:checked')].map(i=>i.value).join(', ');
+    const goals=[picks&&'Interested in: '+picks+'.',v('want')].filter(Boolean).join(' ');
+    fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({full_name:n,email:m,phone:v('phone'),city:v('city'),current_role:v('role'),years:v('years'),goals,cohort_interest:document.getElementById('cohortpick')?.checked===true,website:v('website')})})
       .then(r=>{if(!r.ok)throw 0;go()})
       .catch(()=>{se.textContent="We couldn't save your sign-up. Check your connection and try again.";})
       .finally(()=>{btn.disabled=false;btn.textContent='Sign up for my report'});
