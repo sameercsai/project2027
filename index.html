@@ -541,6 +541,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <ul>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One-on-one interview</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your written Clarity report and plan</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nothing to pay today. You pay after you get your report</span></li>
         </ul>
       </div>
       <div class="formcard">
@@ -564,9 +565,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         </form>
         <div id="done" role="status" aria-live="polite">
           <b>Thanks, <span id="who"></span>.</b>
-          <p style="color:var(--soft)">One last step. Complete your payment to confirm your Clarity report, and we'll reach out to set up your interview.</p>
-          <a class="btn" id="pay" href="https://buy.stripe.com/aFa4gA1HWaMT7wN2nNgA802" target="_blank" rel="noopener">Continue to payment <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <p class="small" style="color:var(--soft);font-size:14px;margin:14px 0 0">Secure checkout by Stripe opens in a new tab.</p>
+          <p style="color:var(--soft)">You're signed up. We'll contact you to set up your interview. There's nothing to pay now. Payment comes after your interview, once you have your Clarity report.</p>
         </div>
       </div>
     </div>
@@ -603,7 +602,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     if(!n||!ok){(n?em:nm).focus();return}
     const go=()=>{
     document.getElementById('who').textContent=n.split(' ')[0];
-    document.getElementById('pay').href='https://buy.stripe.com/aFa4gA1HWaMT7wN2nNgA802?prefilled_email='+encodeURIComponent(m);
     f.reset();f.style.display='none';
     document.getElementById('done').classList.add('show');
     };
