@@ -425,7 +425,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       <ol class="flow">
         <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><h3>You sign up</h3><p>Tell us where you are, what you've done and what you want from 2027. Then complete a short assessment, which is required before your interview.</p></div></li>
         <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v7a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><h3>We interview you</h3><p>A real conversation about your work, your choices and what got in the way.</p></div></li>
-        <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3h6l4 4v10H6zM12 3v4h4M8.5 11h5M8.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><h3>You get your report</h3><p>You pay after the interview. Then you get the complete report: mistakes, skill gaps and best-fit industries, written down so you can act on them.</p></div></li>
+        <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3h6l4 4v10H6zM12 3v4h4M8.5 11h5M8.5 14h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><div><h3>You get your report</h3><p>Your complete report is free: mistakes, skill gaps and best-fit industries, written down so you can act on them.</p></div></li>
         <li><span class="dot"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 15l4-4 3 3 7-7M13 7h4v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><h3>We plan the year</h3><p>The report becomes a month-by-month plan aimed at one kind of role.</p></div></li>
       </ol>
     </div>
@@ -547,7 +547,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
         <ul>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One-on-one interview</span></li>
           <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your written Clarity report and plan</span></li>
-          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nothing to pay today. You pay after your interview, before your complete report and action plan</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10.5 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The interview and report are free. You only pay if you choose a larger service, such as mentorship</span></li>
         </ul>
       </div>
       <div class="formcard">
@@ -586,7 +586,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
           <h3>2. Book your interview</h3>
           <p>20 minutes, one-on-one, on Google Meet.</p>
           <a class="btn ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3-zRNue6_Gjepu0GjlKTcTs-EIoXbqTXs9vu3wfnJBiGh8rnNuSrHemJFJtWQH__AYiEIWeFj8" target="_blank" rel="noopener">Pick a time <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <p id="paynote" style="color:var(--soft);margin:28px 0 0">There's nothing to pay now. Payment comes after your interview, before you get your complete report and action plan.</p>
+          <p id="paynote" style="color:var(--soft);margin:28px 0 0">Your interview and report are free. You only pay if you decide to take a larger service, such as one-on-one mentorship.</p>
         </div>
       </div>
     </div>
@@ -610,7 +610,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   document.getElementById('rail').innerHTML=months.map(([m,t,d])=>`<div class="m"><small>${m}</small><b>${t}</b><p>${d}</p></div>`).join('');
 
   const plus='<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-  const qa=[["Who is this for?","Anyone who feels stuck, whose skills have fallen behind, or who isn't sure which industry they belong in, and wants a clear plan for 2027."],["Do I have to join the cohort?","No. You can sign up just for the Clarity report. The cohort is a separate choice, only if you want it."],["How is the cohort chosen?","Everyone is interviewed. We pick the fifty people we believe we can help most and place in a job."],["Is there more than one program?","Yes. We run several programs, each with its own batch. Seats in each are limited, so sign up early."],["What if I'm not selected?","You keep your report and your plan. They're yours to act on, at your own pace."],["How much time does the cohort take?","Six months, mostly in person with part of it online. Treat it as your main focus for that time."],["What if I'm not hired by month six?","We keep working with you until you are. That's the promise to every person in the cohort."]];
+  const qa=[["Who is this for?","Anyone who feels stuck, whose skills have fallen behind, or who isn't sure which industry they belong in, and wants a clear plan for 2027."],["Do I have to pay?","No. Your interview and Clarity report are free. You only pay if you decide to take a larger service, such as one-on-one mentorship."],["Do I have to join the cohort?","No. You can sign up just for the Clarity report. The cohort is a separate choice, only if you want it."],["How is the cohort chosen?","Everyone is interviewed. We pick the fifty people we believe we can help most and place in a job."],["Is there more than one program?","Yes. We run several programs, each with its own batch. Seats in each are limited, so sign up early."],["What if I'm not selected?","You keep your report and your plan. They're yours to act on, at your own pace."],["How much time does the cohort take?","Six months, mostly in person with part of it online. Treat it as your main focus for that time."],["What if I'm not hired by month six?","We keep working with you until you are. That's the promise to every person in the cohort."]];
   document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}${plus}</summary><p>${a}</p></details>`).join('');
 
   const co=document.getElementById('country');
@@ -628,7 +628,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     const country=co.value;
     const go=()=>{
     document.getElementById('who').textContent=n.split(' ')[0];
-    if(country==='India')document.getElementById('paynote').textContent="There's nothing to pay now. You pay ₹799 after your interview, before you get your complete report and action plan.";
     f.reset();f.style.display='none';
     document.getElementById('done').classList.add('show');
     };
